@@ -1,4 +1,4 @@
-# Paper Birds Toolkit
+# AnimationStudio — Paper Birds Toolkit
 
 A Windows toolchain for generating and compositing short animated scenes with
 [MiniMax H3 Ref2VA](https://huggingface.co/mini-max) (video + synchronized
@@ -8,6 +8,42 @@ background plates.
 Built for the *Paper Birds* paper-fold animation project: two folded-paper
 characters (Pip and Reed) performing timed dialogue on a golden bridge. The
 same pipeline works for any two-character scene with a solid-colour backing.
+
+## Why this project
+
+Most local video-generation work is one-off prompting: a prompt, a seed, and
+hope. This toolkit turns that into an engineering pipeline. Scene scripts
+build ComfyUI API graphs programmatically with checksum-verified inputs,
+cached results per recipe and guarded re-runs, so a shot is defined by data
+rather than a chat history. Existing takes can be re-keyed and re-staged from
+saved JSON recipes without regenerating anything.
+
+The repository also documents findings that anyone running MiniMax H3 or
+similar local models will hit: seed sensitivity that can silently replace a
+chroma backing screen with scenery, VRAM and port management via a dedicated
+offline server instance, guide-audio padding for lip-synced dialogue, and
+per-character keying parameters that preserve faint detail edges while
+removing colour spill.
+
+**Status:** actively developed, single maintainer. Scenes 0–2 of the Paper
+Birds series have been rendered with this pipeline; the toolkit is being
+opened up so other creators can reproduce and extend shots.
+
+## Roadmap
+
+This project is under active development. Planned work, roughly in order:
+
+- [ ] Configurable scene templates: move hardcoded paths, frame counts and
+      dialogue constants out of the scripts into a per-scene config file
+- [ ] Automated checks for the keying engine (matte sanity tests on sample
+      frames) and input verification tests
+- [ ] Reproduce an approved take end-to-end from its JSON recipe alone
+- [ ] Support for more than two characters (separation and placement controls)
+- [ ] CI for the test suite and documentation builds
+- [ ] Guide for adapting the pipeline to other chroma colours and models
+
+Ideas, bug reports and pull requests are welcome — open an issue to start a
+discussion.
 
 ## How it works
 
