@@ -1,0 +1,18 @@
+# Generated media and run artifacts
+*.mp4
+*.mov
+*.wav
+*.png
+*.jpg
+*.jpeg
+server.log
+*.log
+manual.pid
+stop.local
+numba_cache/
+__pycache__/
+last.json
+resolve-placement.json
+
+# Keep example presets and reference artwork out of the ignore list
+!examples/**
